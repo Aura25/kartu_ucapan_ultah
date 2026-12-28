@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-labelledby="title desc">
+  <title id="title">Kue ulang tahun elegan</title>
+  <desc id="desc">Ilustrasi kue ulang tahun pink dua tingkat dengan lilin dan hiasan bunga.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8fb"/>
+      <stop offset="1" stop-color="#f4c6d4"/>
+    </linearGradient>
+    <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffafb"/>
+      <stop offset="1" stop-color="#efc9d3"/>
+    </linearGradient>
+    <radialGradient id="plate">
+      <stop offset=".72" stop-color="#fff"/>
+      <stop offset=".74" stop-color="#d98aa4"/>
+      <stop offset="1" stop-color="#c97896"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="700" fill="url(#bg)"/>
+  <circle cx="350" cy="375" r="270" fill="#fff" opacity=".28"/>
+  <ellipse cx="350" cy="592" rx="245" ry="42" fill="#9e566f" opacity=".18" filter="url(#shadow)"/>
+
+  <ellipse cx="350" cy="576" rx="242" ry="58" fill="url(#plate)" opacity=".96"/>
+  <ellipse cx="350" cy="558" rx="220" ry="43" fill="#fff9fb"/>
+
+  <path d="M172 386 Q350 330 528 386 L528 518 Q350 570 172 518Z" fill="url(#cake)" stroke="#d79aae" stroke-width="5"/>
+  <ellipse cx="350" cy="386" rx="178" ry="57" fill="#fffafb" stroke="#d79aae" stroke-width="5"/>
+  <path d="M173 419 Q209 462 244 419 Q280 462 315 419 Q350 462 385 419 Q420 462 455 419 Q490 462 527 419"
+        fill="none" stroke="#e5a7ba" stroke-width="22" stroke-linecap="round"/>
+
+  <path d="M225 269 Q350 225 475 269 L475 389 Q350 427 225 389Z" fill="url(#cake)" stroke="#d79aae" stroke-width="5"/>
+  <ellipse cx="350" cy="269" rx="125" ry="43" fill="#fffafb" stroke="#d79aae" stroke-width="5"/>
+  <path d="M226 300 Q258 335 290 300 Q322 335 354 300 Q386 335 418 300 Q450 335 474 300"
+        fill="none" stroke="#e7aabd" stroke-width="18" stroke-linecap="round"/>
+
+  <g>
+    <rect x="286" y="132" width="24" height="98" rx="12" fill="#f5dbe5" stroke="#c97896" stroke-width="3"/>
+    <rect x="338" y="112" width="24" height="118" rx="12" fill="#fff0f5" stroke="#c97896" stroke-width="3"/>
+    <rect x="390" y="132" width="24" height="98" rx="12" fill="#f5dbe5" stroke="#c97896" stroke-width="3"/>
+    <g fill="#e9aa6a">
+      <path d="M298 132 C278 101 318 83 298 52 C278 83 318 101 298 132Z"/>
+      <path d="M350 112 C330 81 370 63 350 32 C330 63 370 81 350 112Z"/>
+      <path d="M402 132 C382 101 422 83 402 52 C382 83 422 101 402 132Z"/>
+    </g>
+  </g>
+
+  <g fill="#d98aa4" opacity=".9">
+    <circle cx="350" cy="246" r="13"/><circle cx="322" cy="251" r="10"/><circle cx="378" cy="251" r="10"/>
+    <circle cx="350" cy="223" r="9"/>
+  </g>
+  <g fill="#f6dce6">
+    <circle cx="350" cy="238" r="5"/><circle cx="322" cy="244" r="4"/><circle cx="378" cy="244" r="4"/>
+  </g>
+</svg>
