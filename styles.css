@@ -5,10 +5,17 @@
   --rose: #b85d74;
   --peach: #f8d8c9;
   --sage: #9da98f;
+  .panel-nav { bottom: 78px; }
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
+a[href*="netlify"][target="_blank"],
+[class*="netlify"],
+[id*="netlify"] {
+  display: none !important;
+}
 
 body {
   margin: 0;
@@ -477,11 +484,11 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   text-align: center;
   background: linear-gradient(145deg, #ef9fb7, #d97da0);
   color: #fff8fa;
-  padding: 48px 24px 118px;
+  padding: 28px 24px 118px;
   overflow: hidden;
 }
 
@@ -578,9 +585,29 @@ h1 {
   z-index: 4;
 }
 
+.closing > p {
+  order: 1;
+}
+
+.closing h2 {
+  order: 2;
+}
+
+.birthday-greeting {
+  order: 3;
+}
+
+.closing-actions {
+  order: 4;
+}
+
+.opening-letter {
+  order: 5;
+}
+
 .closing h2 {
   font-size: clamp(48px, 8vw, 100px);
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   line-height: .9;
   z-index: 4;
 }
@@ -589,7 +616,7 @@ h1 {
   position: relative;
   width: min(420px, 82vw);
   height: 250px;
-  margin: 18px 0 8px;
+  margin: 8px 0 14px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -618,10 +645,12 @@ h1 {
 
 .greeting-bubble {
   position: absolute;
-  right: -18px;
-  top: 28px;
+  right: 50%;
+  top: auto;
+  bottom: -18px;
+  transform: translateX(50%);
   width: 190px;
-  padding: 16px 18px;
+  padding: 12px 16px;
   text-align: left;
   color: #4a2633;
   background: rgba(255,248,250,.96);
@@ -632,11 +661,12 @@ h1 {
 .greeting-bubble::after {
   content: "";
   position: absolute;
-  left: -10px;
-  bottom: 18px;
-  border-width: 10px 12px 10px 0;
+  left: 50%;
+  top: -9px;
+  bottom: auto;
+  border-width: 0 9px 10px 9px;
   border-style: solid;
-  border-color: transparent rgba(255,248,250,.96) transparent transparent;
+  border-color: transparent transparent rgba(255,248,250,.96) transparent;
 }
 
 .greeting-bubble span {
@@ -716,7 +746,7 @@ h1 {
 .opening-letter {
   position: absolute;
   left: 50%;
-  bottom: 108px;
+  bottom: 92px;
   transform: translateX(-50%);
   z-index: 6;
   width: max-content;
@@ -784,6 +814,7 @@ footer {
 
 .panel-nav button:disabled { opacity: .25; cursor: default; }
 .panel-nav span { font-size: 11px; min-width: 38px; text-align: center; }
+.panel-nav { gap: 12px; }
 
 @media (max-width: 700px) {
   .nav { height: 68px; }
@@ -812,18 +843,51 @@ footer {
   .memory-caption p { font-size: 20px; }
   .memory-prev { left: 4px; }
   .memory-next { right: 4px; }
-  .panel-nav { left: 50%; right: auto; bottom: 10px; gap: 8px; transform: translateX(-50%); }
-  .closing { padding: 52px 18px 68px; justify-content: flex-start; }
-  .closing h2 { font-size: clamp(38px, 13vw, 62px); margin-bottom: 8px; }
-  .birthday-greeting { height: 230px; transform: scale(.82); margin: -8px 0 0; }
+  .panel-nav { left: 50%; right: auto; bottom: 78px; gap: 8px; transform: translateX(-50%); }
+  .closing { padding: 28px 16px 88px; justify-content: center; }
+  .closing h2 { font-size: clamp(34px, 10vw, 46px); margin-bottom: 8px; }
+  .birthday-greeting {
+    width: min(360px, calc(100vw - 32px));
+    height: 220px;
+    transform: none;
+    margin: 4px 0 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+  }
+  .greeting-bubble {
+    position: absolute;
+    right: 50%;
+    top: auto;
+    bottom: -5px;
+    transform: translateX(50%);
+    width: 150px;
+    padding: 7px 10px;
+    text-align: left;
+  }
+  .greeting-bubble strong { font-size: 16px; }
+  .greeting-bubble::after {
+    left: 50%;
+    top: -9px;
+    bottom: auto;
+    border-width: 0 9px 10px 9px;
+    border-style: solid;
+    border-color: transparent transparent rgba(255,248,250,.96) transparent;
+  }
+  .wisher-photo {
+    width: 148px;
+    height: 178px;
+    transform: translateX(-26px);
+  }
   .mini-cake { left: 2%; bottom: 62px; transform: scale(.72); transform-origin: bottom left; }
   .party-hat { right: 5%; top: 28px; transform: scale(.72); }
   .balloon { transform: scale(.72); }
-  .closing-actions { gap: 6px; }
+  .closing-actions { gap: 10px; }
   .celebrate, .music-toggle, .closing-actions .open-letter { padding: 12px 10px; font-size: 9px; letter-spacing: .08em; }
-  .opening-letter { bottom: 72px; max-width: 88vw; font-size: 9px; }
+  .opening-letter { bottom: 126px; max-width: 88vw; font-size: 9px; }
   .wisher-photo { transform: translateY(12px); }
-  .closing-actions { margin-top: 20px; margin-bottom: 38px; }
+  .closing-actions { margin-top: 18px; margin-bottom: 48px; }
+  .panel-nav { bottom: 78px; }
   .monokrom-player { width: 220px; height: 124px; right: 8px; bottom: 58px; }
 }
 

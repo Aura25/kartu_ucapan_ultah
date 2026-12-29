@@ -13,7 +13,6 @@ const hero = document.querySelector(".hero");
 });
 const panels = [closing, letter, wishes, memories, hero];
 const previousPanel = document.getElementById("previousPanel");
-const nextPanel = document.getElementById("nextPanel");
 const panelCounter = document.getElementById("panelCounter");
 let currentPanel = 0;
 const canvas = document.getElementById("confetti");
@@ -27,7 +26,7 @@ const birthdayMusic = document.getElementById("birthdayMusic");
 let localAudioUrl = null;
 let audioReadyPromise = null;
 if (birthdayMusic) {
-  audioReadyPromise = fetch(birthdayMusic.currentSrc || "Taylor%20Swift%20-%2022.mp3")
+  audioReadyPromise = fetch(birthdayMusic.currentSrc || "Lilin%20Kecil%20-%20Monica%20Christiana.mp3")
     .then((response) => {
       if (!response.ok) throw new Error("Audio file could not be loaded");
       return response.blob();
@@ -72,6 +71,7 @@ async function startMusic() {
   birthdayMusic.playbackRate = 1;
   birthdayMusic.volume = 0.85;
   if (birthdayMusic.readyState < 2 && audioReadyPromise) await audioReadyPromise;
+  birthdayMusic.currentTime = 76;
   birthdayMusic?.play().then(() => {
     musicPlaying = true;
     musicToggle.setAttribute("aria-pressed", "true");
@@ -161,8 +161,6 @@ function showPanel(index) {
   });
   panelCounter.textContent = `${currentPanel + 1} / ${panels.length}`;
   previousPanel.disabled = currentPanel === 0;
-  nextPanel.disabled = currentPanel === panels.length - 1;
-  nextPanel.textContent = currentPanel === panels.length - 2 ? "Halaman akhir →" : "Selanjutnya →";
   if (currentPanel === panels.length - 1 && musicPlaying) {
     stopMusic();
     musicPlaying = false;
@@ -173,7 +171,6 @@ function showPanel(index) {
 
 openLetter.addEventListener("click", () => showPanel(1));
 previousPanel.addEventListener("click", () => showPanel(currentPanel - 1));
-nextPanel.addEventListener("click", () => showPanel(currentPanel + 1));
 document.querySelector(".brand").addEventListener("click", (event) => {
   event.preventDefault();
   showPanel(4);
@@ -181,5 +178,34 @@ document.querySelector(".brand").addEventListener("click", (event) => {
 
 celebrateButton.addEventListener("click", celebrate);
 window.addEventListener("resize", sizeCanvas);
+
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeStartTime = 0;
+
+main.addEventListener("touchstart", (event) => {
+  const touch = event.changedTouches[0];
+  swipeStartX = touch.clientX;
+  swipeStartY = touch.clientY;
+  swipeStartTime = Date.now();
+}, { passive: true });
+
+main.addEventListener("touchend", (event) => {
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - swipeStartX;
+  const deltaY = touch.clientY - swipeStartY;
+  const elapsed = Date.now() - swipeStartTime;
+
+  if (elapsed > 700 || Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+  if (deltaX < 0) showPanel(currentPanel + 1);
+  if (deltaX > 0) showPanel(currentPanel - 1);
+}, { passive: true });
+
+main.addEventListener("click", (event) => {
+  if (event.target.closest("button, a, input, audio")) return;
+  const clickedRightSide = event.clientX > window.innerWidth * 0.55;
+  if (clickedRightSide) showPanel(currentPanel + 1);
+});
+
 sizeCanvas();
 showPanel(0);

@@ -1,0 +1,19 @@
+{
+  "name": "Selamat Ulang Tahun, Ecy!",
+  "short_name": "Untuk Ecy",
+  "description": "Ucapan ulang tahun romantis untuk Desy Gusnita Sari.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ef9fb7",
+  "theme_color": "#f8b4c4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "birthday-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
