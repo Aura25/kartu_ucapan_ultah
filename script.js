@@ -41,8 +41,16 @@ if (birthdayMusic) {
     });
 }
 const memorySlides = Array.from(document.querySelectorAll(".memory-slide"));
+const slideDots = document.querySelector(".letter-slide-dots");
 const memoryDots = document.querySelector(".memory-dots");
 let memoryIndex = 0;
+
+memorySlides.forEach((slide) => {
+  const image = slide.querySelector("img");
+  if (!image) return;
+  const preloadImage = new Image();
+  preloadImage.src = image.src;
+});
 
 function showMemory(index) {
   if (!memorySlides.length) return;
@@ -61,6 +69,14 @@ memorySlides.forEach((_, index) => {
   dot.setAttribute("aria-label", `Tampilkan foto kenangan ${index + 1}`);
   dot.addEventListener("click", () => showMemory(index));
   memoryDots?.appendChild(dot);
+});
+
+panels.forEach((_, index) => {
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.setAttribute("aria-label", `Buka slide ${index + 1}`);
+  dot.addEventListener("click", () => showPanel(index));
+  slideDots?.appendChild(dot);
 });
 
 document.querySelector(".memory-prev")?.addEventListener("click", () => showMemory(memoryIndex - 1));
@@ -118,7 +134,7 @@ function makeConfetti(amount = 140) {
     x: Math.random() * window.innerWidth,
     y: -20 - Math.random() * window.innerHeight * 0.35,
     size: 5 + Math.random() * 8,
-    speed: 2 + Math.random() * 4,
+    speed: 7 + Math.random() * 7,
     drift: -1.5 + Math.random() * 3,
     rotation: Math.random() * Math.PI,
     spin: -0.12 + Math.random() * 0.24,
@@ -160,7 +176,12 @@ function showPanel(index) {
     panel.classList.toggle("active", panelIndex === currentPanel);
   });
   panelCounter.textContent = `${currentPanel + 1} / ${panels.length}`;
-  previousPanel.disabled = currentPanel === 0;
+  const showBackButton = currentPanel === 0 || currentPanel === panels.length - 1;
+  previousPanel.hidden = !showBackButton;
+  previousPanel.disabled = !showBackButton;
+  Array.from(slideDots?.children || []).forEach((dot, dotIndex) => {
+    dot.classList.toggle("active", dotIndex === currentPanel);
+  });
   if (currentPanel === panels.length - 1 && musicPlaying) {
     stopMusic();
     musicPlaying = false;
@@ -203,8 +224,8 @@ main.addEventListener("touchend", (event) => {
 
 main.addEventListener("click", (event) => {
   if (event.target.closest("button, a, input, audio")) return;
-  const clickedRightSide = event.clientX > window.innerWidth * 0.55;
-  if (clickedRightSide) showPanel(currentPanel + 1);
+  const onRightSide = event.clientX > window.innerWidth / 2;
+  showPanel(onRightSide ? currentPanel + 1 : currentPanel - 1);
 });
 
 sizeCanvas();
